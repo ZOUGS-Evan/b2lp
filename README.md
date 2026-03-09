@@ -46,9 +46,9 @@ Mise à jour  _Mars 2025_.
 **Création du compte d'un utilisateur**.
 
 - Data Received
-    - `name` (string) : nom de l'utilisateur.
-    - `mail` (string) : email de l'utilisateur.
-    - `password` (string) : Mot de passe.
+    - `name` (string) : nom de l'utilisateur.       test
+    - `mail` (string) : email de l'utilisateur.     test2@example.com
+    - `password` (string) : Mot de passe.           test1234
 - Data Send
     - `auth_token` (cookie) : Bearer Token pour l'authentification.
 

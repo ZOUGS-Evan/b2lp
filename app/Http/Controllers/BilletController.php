@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\{BilletsResource,BilletResource};
+use App\Http\Requests\{StoreBilletRequest,StoreCommentaireRequest,UpdateBilletRequest,UpdateCommentaireRequest};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
