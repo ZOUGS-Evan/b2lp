@@ -49,19 +49,24 @@ class BilletController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show($id)
-    {
-        //
-        try {
-            $billetResource = new BilletResource(Billet::with('commentaires','commentaires.user')->findOrFail($id));
-            return response()->json($billetResource);
-        }
-        catch(\Illuminate\Database\QueryException $e) {
-            Log::error('Erreur accès base de données');
-            return response()->json([
-                'message' => 'Ressource indisponible.'], 500);
-        }
+  public function show($id)
+{
+    try {
+        $billet = Billet::with('commentaires','commentaires.user')->findOrFail($id);
+
+        return response()->json(new BilletResource($billet));
+
+    } catch (ModelNotFoundException $e) {
+        return response()->json([
+            'message' => 'Billet non trouvé'
+        ], 404);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'message' => 'Erreur serveur'
+        ], 500);
     }
+}
 
 
     /**
